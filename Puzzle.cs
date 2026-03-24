@@ -3,7 +3,7 @@ class puzzleRoom : room{
     {
         string quesiton;
         string answer;
-        //int timeLimit;
+        int timeLimit;
 
     }
 
@@ -25,6 +25,15 @@ class puzzleRoom : room{
             new puzzle{quesiotn="What is the team name of the developes of this game", answer="project opus"}
         }
     };
+
+      Random rand = new Random();
+    public puzzleRoom(string description, bool explored, int xPos, int ypos) : base(description, explored, xPos, Ypos)
+    {
+        _difficulty = Random.Next(0,2);
+        QandA = Random.Next(0,2);
+
+    }
+    
 
 
 }

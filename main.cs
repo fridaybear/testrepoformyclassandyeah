@@ -1,13 +1,16 @@
-string[3] puzzleDiff = {"easy","medium","hard"};
-int[3] puzzleTime = {20,40,60};
+// string[3] puzzleDiff = {"easy","medium","hard"};
+// int[3] puzzleTime = {20,40,60};
 
-class room
+enemyRoom newRoom = new enemyRoom("scary room",false,0,0);
+
+newRoom.test();
+class Room
 {
     private string _description;
     private bool _explored;
     private int _xPos;
     private int _yPos;
-    void room(string description, bool explored, int xPos, int Ypos)
+    public Room (string description, bool explored, int xPos, int Ypos)
     {
         _description = description;
         _explored = explored;
@@ -16,17 +19,20 @@ class room
     }
 }
 
-class enemyRoom : room
+class enemyRoom : Room
 {
+    #pragma warning disable CS0649
     public struct Enemy
     {
-        string name;
-        int deaths;
-        int health;
+        public string name;
+        public int deaths;
+        public int health;
     };
-    string[3] states = {{"relaxed"},{"agitated"},{"enraged"}};
+    #pragma warning restore CS0649
+    
+    // string[3] states = {{"relaxed"},{"agitated"},{"enraged"}};
 
-    Enemy[,] enemyList = new Enemy[3, 3]
+    public Enemy[,] enemyList = new Enemy[3, 3]
     {
         {
             new Enemy {name="dog",health=10},
@@ -45,18 +51,24 @@ class enemyRoom : room
         }
     };
     Random rand = new Random();
-    string _enemy;
-    string _enemyGroup;
-    string _state;
+    int _enemy;
+    int _enemyGroup;
+    int _state;
 
-    enemyRoom()
+    public enemyRoom(string description, bool explored, int xPos, int Ypos) : base(description,explored,xPos,Ypos)
     {
         _enemyGroup = rand.Next(0,2);
         _enemy = rand.Next(0,2);
         _state = rand.Next(0,2);
     }
 
-    string options(string userInput)
+    public void test()
+    {
+        Enemy currentEnemy = enemyList[_enemyGroup,_enemy];
+        Console.WriteLine($"a {currentEnemy.name} is approaching...");
+    }
+
+    public void options(string userInput)
     {
         if (userInput == "attack")
         {
@@ -69,7 +81,7 @@ class enemyRoom : room
             
         } else
         {
-            return("you enterered an invalid query");
+            // return("you enterered an invalid query");
         }
     }
 }
