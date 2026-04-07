@@ -3,18 +3,32 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 
-Console.WriteLine("Enter Player Name");
-string PlayerName = Console.ReadLine();
+namespace game.stuff;
 
-player Player01 = new player(PlayerName,0,0,0);
+public static class utilites {
+    public static string startScript()
+    {
+        Console.WriteLine("please enter your username");
+        Console.WriteLine("username must be between 3 and 20 characters long: ");
+        string PlayerName = Console.ReadLine();
 
-Player01.Move();
+        Console.Write("\n");
 
+        if(PlayerName == "" || PlayerName.Length < 3 || PlayerName.Length > 20)
+        {
+            startScript();
+        }
+
+        return PlayerName;
+
+
+    }
+}
 public class player
 {
 
-    List<int> y_explored = new List<int>();
-    List<int> x_explored = new List<int>();
+    HashSet<(int X, int y)> explored = new HashSet<(int, int)>();
+    
 
     public int xpos;
     public int ypos;
@@ -31,13 +45,12 @@ public class player
 
         this.ypos = ypos;
         this.xpos = xpos;
-
     }
+
 
     public void Move()
     {
-        //ask for input
-        Console.WriteLine("Would you like to move up,down,left or right?");
+        Console.WriteLine("\nWould you like to move up,down,left or right?");
         string ?Movement = Console.ReadLine();
 
         //valid intput check 
@@ -46,33 +59,36 @@ public class player
         //if not loops until met
         while ( ValidMovements.Contains(Movement.ToLower()) != true)
         {
-            Console.WriteLine("Please specify either \"up\",\"down\",\"left\" or \"right\"?");
+            Console.Clear();
+            Console.WriteLine("\n\nPlease specify either \"up\",\"down\",\"left\" or \"right\"?");
             Movement = Console.ReadLine();
             
         }
         
-        y_explored.Add(ypos);
-        x_explored.Add(xpos);
+        explored.Add((xpos, ypos));
+        enemyRoom newRoom = new enemyRoom("scary room",false,0,0);
 
         switch (Movement)
         {
             case ("up"):
             this.ypos += 1;
+            newRoom.test();
 
             Console.WriteLine($"x:{xpos} | y:{ypos}");
-            //GENERATE ROOM ...
+            
             break;
 
             case("down"):
             this.ypos -= 1;
+            newRoom.test();
 
             Console.WriteLine($"x:{xpos} | y:{ypos}");
-            //GENERATE ROOM...
             break;
 
             case("left"):
 
             this.xpos -= 1;
+            newRoom.test();
 
             Console.WriteLine($"x:{xpos} | y:{ypos}");
             //GENERATE ROOM
@@ -80,18 +96,18 @@ public class player
 
             case("right"):
             this.xpos += 1;
+            newRoom.test();
 
             Console.WriteLine($"x:{xpos} | y:{ypos}");
-            //GENERATE ROOM
+
             break;
         }
 
-        if(x_explored.Contains(xpos) && y_explored.Contains(ypos))
+        if(explored.Contains((xpos,ypos)))
         {
             Console.WriteLine("this area is already explored");
         }
 
-        Console.Write("\n");
 
         Move();
                 

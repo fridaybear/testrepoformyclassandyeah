@@ -1,15 +1,5 @@
-// string[3] puzzleDiff = {"easy","medium","hard"};
-// int[3] puzzleTime = {20,40,60};
-
-enemyRoom newRoom = new enemyRoom("scary room",false,0,0);
-
-newRoom.test();
-
-string? userInput = Console.ReadLine();
-
-newRoom.options(userInput);
-
-class Room
+namespace game.stuff;
+public class Room
 {
     private string _description;
     private bool _explored;
@@ -24,7 +14,7 @@ class Room
     }
 }
 
-class enemyRoom : Room
+public class enemyRoom : Room
 {
     #pragma warning disable CS0649
     public struct Enemy
@@ -82,6 +72,9 @@ class enemyRoom : Room
         Console.BackgroundColor = ConsoleColor.Green; Console.Write("[befriend]");
         Console.BackgroundColor = ConsoleColor.Gray; Console.Write("[flee]");
         Console.ResetColor(); Console.Write("\nwhat do you want to do?: ");
+
+        string userInput = Console.ReadLine();
+        options(userInput);
         
     }
 
@@ -155,7 +148,10 @@ class enemyRoom : Room
             { Console.WriteLine($"you were unable to {wordVarients4[rand.Next(0,4)]} the {currentEnemy.name}");}    
         } else
         {
-            Console.WriteLine("invalid input.");
+            Console.BackgroundColor = ConsoleColor.Red; Console.Write("invalid input: try again");
+            Console.ResetColor(); Console.Write("\n");
+            test();
+
         }
 
         Console.Write("\n");
