@@ -155,7 +155,11 @@ class enemyRoom : Room
             { Console.WriteLine($"you were unable to {wordVarients4[rand.Next(0,4)]} the {currentEnemy.name}");}    
         } else
         {
-            Console.WriteLine("invalid input.");
+            Console.BackgroundColor = ConsoleColor.Red; Console.Write("invalid input: try again");
+            Console.ResetColor(); Console.Write("\n");
+            test();
+            string temp_userInp = Console.ReadLine();
+            options(temp_userInp);
         }
 
         Console.Write("\n");
