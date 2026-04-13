@@ -8,19 +8,19 @@
     "net9.0": []
   },
   "packageFolders": {
-    "C:\\Users\\arowe\\.nuget\\packages\\": {}
+    "C:\\Users\\Cameron\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\School\\Year 1\\Semester 2\\CM1113\\ConsoleApp1\\testrun\\testrun.csproj",
+      "projectUniqueName": "C:\\Users\\Cameron\\OneDrive\\Desktop\\opusProject\\cm1113-2025-26-assessment-project-opus\\testrun\\testrun.csproj",
       "projectName": "testrun",
-      "projectPath": "C:\\School\\Year 1\\Semester 2\\CM1113\\ConsoleApp1\\testrun\\testrun.csproj",
-      "packagesPath": "C:\\Users\\arowe\\.nuget\\packages\\",
-      "outputPath": "C:\\School\\Year 1\\Semester 2\\CM1113\\ConsoleApp1\\testrun\\obj\\",
+      "projectPath": "C:\\Users\\Cameron\\OneDrive\\Desktop\\opusProject\\cm1113-2025-26-assessment-project-opus\\testrun\\testrun.csproj",
+      "packagesPath": "C:\\Users\\Cameron\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Cameron\\OneDrive\\Desktop\\opusProject\\cm1113-2025-26-assessment-project-opus\\testrun\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\arowe\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\Cameron\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
@@ -44,7 +44,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "10.0.200"
+      "SdkAnalysisLevel": "10.0.100"
     },
     "frameworks": {
       "net9.0": {
@@ -63,19 +63,19 @@
         "downloadDependencies": [
           {
             "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[9.0.14, 9.0.14]"
+            "version": "[9.0.13, 9.0.13]"
           },
           {
             "name": "Microsoft.NETCore.App.Host.win-x64",
-            "version": "[9.0.14, 9.0.14]"
+            "version": "[9.0.13, 9.0.13]"
           },
           {
             "name": "Microsoft.NETCore.App.Ref",
-            "version": "[9.0.14, 9.0.14]"
+            "version": "[9.0.13, 9.0.13]"
           },
           {
             "name": "Microsoft.WindowsDesktop.App.Ref",
-            "version": "[9.0.14, 9.0.14]"
+            "version": "[9.0.13, 9.0.13]"
           }
         ],
         "frameworkReferences": {
@@ -83,7 +83,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

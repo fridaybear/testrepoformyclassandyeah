@@ -1,32 +1,13 @@
-using System.Dynamic;
-using System.Runtime.CompilerServices;
-using System.Security;
-
 namespace game.stuff;
-// string[3] puzzleDiff = {"easy","medium","hard"};
-// int[3] puzzleTime = {20,40,60};
 
-//enemyRoom newRoom = new enemyRoom("scary room",false,0,0);
-//puzzleRoom PuzzleRoom = new puzzleRoom("All of the puzzles",false,0,0);
 
-// class Room
-// {
-//     private string _description;
-//     private bool _explored;
-//     private int _xPos;
-//     private int _yPos;
-//     public Room (string description, bool explored, int xPos, int Ypos)
-//     {
-//         _description = description;
-//         _explored = explored;
-//         _xPos = xPos;
-//         _yPos = Ypos;
-//     }
-// }
 
 class puzzleRoom : Room{
-    
+    //puzzleRoom NewPuzzleRoom = new puzzleRoom("",false,0,0);
+
     int difficulty;
+    long startTimeLong;
+    long endTimeLong;
 
     public class Puzzles
     {
@@ -56,7 +37,11 @@ class puzzleRoom : Room{
     Random rand = new Random();
     public puzzleRoom(string description, bool explored, int xPos, int yPos) : base(description, explored, xPos, yPos)
     {
-        difficulty = rand.Next(0,3);  
+        difficulty = rand.Next(0,3);
+       
+
+        startTimeLong = 0;
+        endTimeLong = 0;  
     }
 
     public void displayQustions()
@@ -72,8 +57,9 @@ class puzzleRoom : Room{
         {
             checkSeen = true;
             Console.WriteLine(currentDifficulty.question);
-            startTime = DateTime.Now();
-            receiveAnswers(currentDifficulty);
+            DateTime startTime = DateTime.Now;
+            //NewPuzzleRoom.startTime = NewPuzzleRoom.startTimeLong.ToSeconds;
+            receiveAnswers(currentDifficulty, startTime);
         }
         else
             {
@@ -84,7 +70,7 @@ class puzzleRoom : Room{
     
     }
     
-    public void receiveAnswers(Puzzles currentDifficulty)
+    public void receiveAnswers(Puzzles currentDifficulty, DateTime startTime)
     {
         Console.WriteLine("Happy days");
         // C program to demonstrate
@@ -93,25 +79,31 @@ class puzzleRoom : Room{
         bool correctAnswer = true;
         while (correctAnswer)
         {
-            string userAnswer = Console.ReadLine();
-            if(userAnswer.ToLower() == currentDifficulty.answer)
+            string userAnswer = Console.ReadLine().ToLower();
+            if(userAnswer == currentDifficulty.answer)
             {
                 Console.Write("Well Done That is correct");
                 correctAnswer = false;
-                endTime = DateTime.Now();
-                if(((endTime - startTime) <15 && currentDifficulty.difficulty == 0) || ((endTime - startTime) <30 && currentDifficulty.difficulty == 1) || ((endTime - startTime) <45 && currentDifficulty.difficulty == 2))// easy quesiton
+
+                DateTime endTime= DateTime.Now;
+                TimeSpan duration = endTime - startTime;
+                int seconds = (int)duration.TotalSeconds;
+
+                if((seconds <15 && this.difficulty == 0) || (seconds <30 && this.difficulty == 1) || (seconds <45 && this.difficulty == 2))
                 {
-                    return true;
+                    Console.Write("add artifact");
+                    correctAnswer = false;                
             }
             else
             {
-                return false;
+                 Console.Write("wrong artifact");
+                 
             }
         }
             
-        //}
         }}
 }
+
 
 
 
