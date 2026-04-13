@@ -6,10 +6,8 @@ string playerName = utilites.startScript();
 
 player Player01 = new player(playerName,0,0,0);
 
+// endSequence endSeq = new endSequence("good");
+
+// endSeq.leaderBoard(50,"ash");
+
 Player01.Move();
-
-newRoom.test();
-
-string? userInput = Console.ReadLine();
-
-newRoom.options(userInput);
