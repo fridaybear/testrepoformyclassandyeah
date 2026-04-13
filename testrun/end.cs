@@ -1,0 +1,47 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using Microsoft.VisualBasic;
+namespace game.stuff;
+
+public class endSequence
+{
+
+    public endSequence(string Ending)
+    {
+        if(Ending == "outOfTime")
+        {
+            Console.WriteLine("you ran out of time and got sent back in your timeMachine!");
+        } else if (Ending == "death")
+        {
+            Console.WriteLine("You met your fate and never returned back to the future...");
+        } else if(Ending == "hurt")
+        {
+            Console.WriteLine("You got wounded and returned with a scar across your eye");
+        } else if (Ending == "good")
+        {
+            Console.WriteLine("You return victorious and undefeated!");
+        } else if (Ending == "very good")
+        {
+            Console.WriteLine("You returned, and with trothes of artifacts to show for it");
+        } else if (Ending == "secret")
+        {
+            Console.WriteLine("You discovered the secret ending...");
+        }
+    }
+    public void leaderBoard(int artifacts, string PlayerName)
+    {
+        File.AppendAllText("leaderBoard.txt",$"{artifacts.ToString()} - {PlayerName}\n");
+
+        int noLines = File.ReadAllText("leaderboard.txt").Split('\n').Length - 1;
+
+        string[] linesIndex = File.ReadAllLines("leaderboard.txt");
+
+        for (int i=0; i < noLines; i++)
+        {
+            Console.WriteLine(linesIndex[i]);
+        }
+
+
+    }
+}
