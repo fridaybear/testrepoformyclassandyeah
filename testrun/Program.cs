@@ -8,6 +8,6 @@ player Player01 = new player(playerName,0,0,0);
 
 // endSequence endSeq = new endSequence("good");
 
-// endSeq.leaderBoard(50,"ash");
+// endSeq.leaderBoard(300,"ash");
 
 Player01.Move();

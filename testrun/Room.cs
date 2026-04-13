@@ -40,13 +40,13 @@ public class enemyRoom : Room
             new Enemy{name="rabbit",health=10}
         },
         {
-            new Enemy {name="rat",health=20},
+            new Enemy {name="rogue caveman",health=20},
             new Enemy{name="goblin",health=20},
             new Enemy{name="baby zombie",health=20}
         },
         {
             new Enemy {name="skeleton",health=30},
-            new Enemy{name="bull",health=30},
+            new Enemy{name="dinosaur",health=30},
             new Enemy{name="zombie",health=30}
         }
     };
@@ -56,6 +56,7 @@ public class enemyRoom : Room
     int _damage = 5;
     string _state;
     Enemy currentEnemy;
+    endSequence endSeq = new endSequence();
 
     public enemyRoom(string description, bool explored, int xPos, int Ypos) : base(description,explored,xPos,Ypos)
     {
@@ -78,11 +79,14 @@ public class enemyRoom : Room
         
     }
 
+    bool isDead = false;
+
     public void options(string? userInput)
     {
         Console.Clear();
         if (userInput == "attack")
         {
+            isDead = true;
             Console.WriteLine($"you {wordVarients1[rand.Next(0,4)]} the {currentEnemy.name} dealing {_damage} damage");
             currentEnemy.health -= _damage;
 
@@ -111,6 +115,7 @@ public class enemyRoom : Room
                 } else if (_state == "apathetic" && randomDec == 0)
                 {
                     Console.WriteLine($"this {wordVarients3[rand.Next(0,3)]} the {currentEnemy.name} so it lazily killed you");
+
                 } else if (_state == "apathetic" && randomDec == 1)
                 {
                     Console.WriteLine($"this {wordVarients3[rand.Next(0,3)]} the {currentEnemy.name}, it didn't notice and ignores you.");
@@ -151,7 +156,12 @@ public class enemyRoom : Room
             Console.BackgroundColor = ConsoleColor.Red; Console.Write("invalid input: try again");
             Console.ResetColor(); Console.Write("\n");
             test();
+        }
 
+        if (isDead == true)
+        {
+            endSeq.endPreset("death");
+            endSeq.leaderBoard(50,"ash");
         }
 
         Console.Write("\n");

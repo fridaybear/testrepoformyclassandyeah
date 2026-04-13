@@ -1,20 +1,18 @@
 {
   "version": 2,
-<<<<<<< HEAD
-  "dgSpecHash": "no3ELjucm7s=",
-  "success": true,
-  "projectFilePath": "C:\\Users\\Cameron\\OneDrive\\Desktop\\opusProject\\cm1113-2025-26-assessment-project-opus\\testrun\\testrun.csproj",
-  "expectedPackageFiles": [
-    "C:\\Users\\Cameron\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.13\\microsoft.netcore.app.ref.9.0.13.nupkg.sha512",
-    "C:\\Users\\Cameron\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.13\\microsoft.windowsdesktop.app.ref.9.0.13.nupkg.sha512",
-    "C:\\Users\\Cameron\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.13\\microsoft.aspnetcore.app.ref.9.0.13.nupkg.sha512",
-    "C:\\Users\\Cameron\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\9.0.13\\microsoft.netcore.app.host.win-x64.9.0.13.nupkg.sha512"
-  ],
-=======
   "dgSpecHash": "lNFRR6mrNjY=",
   "success": true,
   "projectFilePath": "H:\\woohoo\\proj_opus\\testrun\\testrun.csproj",
   "expectedPackageFiles": [],
->>>>>>> 971790ab41ca816e745989910037b4d6a60b797a
-  "logs": []
+  "logs": [
+    {
+      "code": "Undefined",
+      "level": "Warning",
+      "message": "Problem reading the cache file H:\\woohoo\\proj_opus\\testrun\\obj\\project.nuget.cache : '<' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 2 | BytePositionInLine: 0.",
+      "projectPath": "H:\\woohoo\\proj_opus\\testrun\\testrun.csproj",
+      "warningLevel": 1,
+      "filePath": "H:\\woohoo\\proj_opus\\testrun\\testrun.csproj",
+      "targetGraphs": []
+    }
+  ]
 }

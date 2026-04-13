@@ -8,11 +8,7 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = testrun
-<<<<<<< HEAD
-build_property.ProjectDir = C:\Users\Cameron\OneDrive\Desktop\opusProject\cm1113-2025-26-assessment-project-opus\testrun\
-=======
 build_property.ProjectDir = H:\woohoo\proj_opus\testrun\
->>>>>>> 971790ab41ca816e745989910037b4d6a60b797a
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.EffectiveAnalysisLevelStyle = 9.0

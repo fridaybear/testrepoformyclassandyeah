@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using Microsoft.VisualBasic;
@@ -7,8 +8,10 @@ namespace game.stuff;
 public class endSequence
 {
 
-    public endSequence(string Ending)
+    public void endPreset(string Ending)
     {
+        Console.Write("\n");
+
         if(Ending == "outOfTime")
         {
             Console.WriteLine("you ran out of time and got sent back in your timeMachine!");
@@ -28,6 +31,8 @@ public class endSequence
         {
             Console.WriteLine("You discovered the secret ending...");
         }
+
+        Console.Write("\n");
     }
     public void leaderBoard(int artifacts, string PlayerName)
     {
@@ -38,9 +43,6 @@ public class endSequence
         string[] linesIndex = File.ReadAllLines("leaderboard.txt");
         string[] namesIndex = new string[noLines];
         int[] scoreIndex = new int[noLines];
-
-        HashSet<(string name, int score)> topPlayers = new HashSet<(string, int)>();
-
 
         for (int i=0; i < noLines; i++)
         {
@@ -66,10 +68,29 @@ public class endSequence
 
         }
 
-        for (int i=0; i < 3; i++)
+        for (int i=0; i < 5; i++)
         {
-            Console.WriteLine($"{i + 1}: {namesIndex[i]} - {scoreIndex[i]}");
+            switch (i)
+            {
+                case 0:
+                Console.BackgroundColor = ConsoleColor.White;
+                break;
+
+                case 1:
+                Console.BackgroundColor = ConsoleColor.DarkGray;
+                break;
+
+                default:
+                Console.BackgroundColor = ConsoleColor.Black;
+                break;
+
+            }
+            Console.Write($"{i + 1}: {namesIndex[i]} - {scoreIndex[i]}");
+            Console.ResetColor();
+            Console.WriteLine();
         }
+
+        Console.WriteLine($"\n{PlayerName} - {artifacts}");
 
 
     }
