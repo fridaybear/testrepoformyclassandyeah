@@ -64,6 +64,9 @@ public class player
             Movement = Console.ReadLine();
             
         }
+
+        
+
         
         explored.Add((xpos, ypos));
         enemyRoom newRoom = new enemyRoom("scary room",false,0,0);
@@ -72,46 +75,61 @@ public class player
         {
             case ("up"):
             this.ypos += 1;
-            newRoom.test();
-
-            Console.WriteLine($"x:{xpos} | y:{ypos}");
+        
             
             break;
 
             case("down"):
             this.ypos -= 1;
-            newRoom.test();
-
-            Console.WriteLine($"x:{xpos} | y:{ypos}");
+            
             break;
 
             case("left"):
 
             this.xpos -= 1;
-            newRoom.test();
-
-            Console.WriteLine($"x:{xpos} | y:{ypos}");
-            //GENERATE ROOM
+            
             break;
 
             case("right"):
             this.xpos += 1;
-            newRoom.test();
-
-            Console.WriteLine($"x:{xpos} | y:{ypos}");
+            
 
             break;
         }
+        
+    
 
-        if(explored.Contains((xpos,ypos)))
+
+    if(explored.Contains((xpos,ypos)))
         {
+            Console.Clear();
             Console.WriteLine("this area is already explored");
+            Console.WriteLine($"x:{xpos} | y:{ypos}");
         }
+
+    else{
+        newRoom.test();
+        Console.WriteLine($"x:{xpos} | y:{ypos}");
+    }
 
 
         Move();
                 
     }
+
+public void checkArtifacts()
+    {
+        if (artifacts == 10)
+        {
+
+            Console.WriteLine( "GAME END!");
+
+            
+        }
+    }
+
+
+
 
     public void playagain()
     {
