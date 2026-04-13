@@ -31,17 +31,47 @@ public class endSequence
     }
     public void leaderBoard(int artifacts, string PlayerName)
     {
-        File.AppendAllText("leaderBoard.txt",$"{artifacts.ToString()} - {PlayerName}\n");
+        File.AppendAllText("leaderBoard.txt",$"{artifacts.ToString()}-{PlayerName}\n");
 
         int noLines = File.ReadAllText("leaderboard.txt").Split('\n').Length - 1;
 
         string[] linesIndex = File.ReadAllLines("leaderboard.txt");
+        string[] namesIndex = new string[noLines];
+        int[] scoreIndex = new int[noLines];
+
+        HashSet<(string name, int score)> topPlayers = new HashSet<(string, int)>();
+
 
         for (int i=0; i < noLines; i++)
         {
-            Console.WriteLine(linesIndex[i]);
+            string[] sections = linesIndex[i].Split('-');
+
+            namesIndex[i] = sections[1].Trim();
+            scoreIndex[i] = int.Parse(sections[0].Trim());
+
+            for (int j=0; j < i; j++)
+            {
+                if(scoreIndex[i] > scoreIndex[j])
+                {
+                    int tempScore = scoreIndex[j];
+                    scoreIndex[j] = scoreIndex[i];
+                    scoreIndex[i] = tempScore;
+
+                    string tempName = namesIndex[j];
+                    namesIndex[j] = namesIndex[i];
+                    namesIndex[i] = tempName;
+                }
+            }
+
+
+        }
+
+        for (int i=0; i < 3; i++)
+        {
+            Console.WriteLine($"{i + 1}: {namesIndex[i]} - {scoreIndex[i]}");
         }
 
 
     }
+
 }
