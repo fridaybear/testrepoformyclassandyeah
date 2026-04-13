@@ -2,14 +2,12 @@ using System.Dynamic;
 using System.Runtime.CompilerServices;
 using System.Security;
 
+namespace game.stuff;
 // string[3] puzzleDiff = {"easy","medium","hard"};
 // int[3] puzzleTime = {20,40,60};
 
 //enemyRoom newRoom = new enemyRoom("scary room",false,0,0);
-puzzleRoom newPuzzleRoom = new puzzleRoom("Dusty room with a medival crown",false,0,0);
-
-newRoom.test();
-newPuzzleRoom.displayQustions();
+//puzzleRoom PuzzleRoom = new puzzleRoom("All of the puzzles",false,0,0);
 
 // class Room
 // {
@@ -72,8 +70,9 @@ class puzzleRoom : Room{
 
         if (currentDifficulty.seen == false)
         {
-            checkSeen = false;
+            checkSeen = true;
             Console.WriteLine(currentDifficulty.question);
+            startTime = DateTime.Now();
             receiveAnswers(currentDifficulty);
         }
         else
@@ -85,11 +84,12 @@ class puzzleRoom : Room{
     
     }
     
-        public void receiveAnswers(Puzzles currentDifficulty)
+    public void receiveAnswers(Puzzles currentDifficulty)
     {
         Console.WriteLine("Happy days");
-        //if (timer > timeLimit)
-        //{
+        // C program to demonstrate
+// example of time() function.
+
         bool correctAnswer = true;
         while (correctAnswer)
         {
@@ -98,17 +98,20 @@ class puzzleRoom : Room{
             {
                 Console.Write("Well Done That is correct");
                 correctAnswer = false;
+                endTime = DateTime.Now();
+                if(((endTime - startTime) <15 && currentDifficulty.difficulty == 0) || ((endTime - startTime) <30 && currentDifficulty.difficulty == 1) || ((endTime - startTime) <45 && currentDifficulty.difficulty == 2))// easy quesiton
+                {
+                    return true;
             }
             else
             {
-                Console.Write("Incorrect");
+                return false;
             }
         }
             
         //}
-    }
-        
-
-
+        }}
 }
+
+
 
