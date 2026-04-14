@@ -50,7 +50,7 @@ public class enemyRoom : Room
             new Enemy{name="zombie",health=30}
         }
     };
-    Random rand = new Random();
+    public Random rand = new Random();
     int _enemy;
     int _enemyGroup;
     int _damage = 5;
@@ -65,7 +65,20 @@ public class enemyRoom : Room
         _enemy = rand.Next(0,3);
     }
 
-    public void test()
+    void gainArtifacts(ref int artifacts)
+    {
+
+        int numArtifactsGained = rand.Next(2,5);
+
+        Console.BackgroundColor = ConsoleColor.Green;
+        Console.Write($"you gained {numArtifactsGained} artifacts!");
+        Console.ResetColor();
+        artifacts += numArtifactsGained;
+    }
+
+    public bool invalidInput = false;
+
+    public void test(string username, ref int artifacts)
     {
         currentEnemy = enemyList[_enemyGroup,_enemy];
         Console.WriteLine($"an {_state} {currentEnemy.name} is approaching...\n");
@@ -75,18 +88,17 @@ public class enemyRoom : Room
         Console.ResetColor(); Console.Write("\nwhat do you want to do?: ");
 
         string userInput = Console.ReadLine();
-        options(userInput);
+        options(userInput, username,ref artifacts);
         
     }
 
     bool isDead = false;
 
-    public void options(string? userInput)
+    public void options(string? userInput, string username, ref int artifacts)
     {
         Console.Clear();
         if (userInput == "attack")
         {
-            isDead = true;
             Console.WriteLine($"you {wordVarients1[rand.Next(0,4)]} the {currentEnemy.name} dealing {_damage} damage");
             currentEnemy.health -= _damage;
 
@@ -95,33 +107,43 @@ public class enemyRoom : Room
             if (currentEnemy.health <= 0)
             {
                 Console.WriteLine($"you slaughtered the {currentEnemy.name}");
+                gainArtifacts(ref artifacts);
             } else if (currentEnemy.health <= (currentEnemy.health + _damage) / 2)
             {  
                 if(randomDec == 0 && _state == "apathetic")
-                { Console.WriteLine($"this {wordVarients2[rand.Next(0,5)]} the {currentEnemy.name}, you scared it so much it will never bother you again"); }
+                {
+                    Console.WriteLine($"this {wordVarients2[rand.Next(0,5)]} the {currentEnemy.name}, you scared it so much it will never bother you again");
+                    gainArtifacts(ref artifacts);
+                }
                 else if(randomDec == 1 && _state == "apathetic")
                 { Console.WriteLine($"this {wordVarients2[rand.Next(0,5)]} the {currentEnemy.name}, it tried to attack you but missed"); }
                 else if(randomDec >= 0 && _state == "enraged")
-                { Console.WriteLine($"this {wordVarients2[rand.Next(0,5)]} the {currentEnemy.name} and its rage lead it to murder you"); }
+                {
+                    Console.WriteLine($"this {wordVarients2[rand.Next(0,5)]} the {currentEnemy.name} and its rage lead it to murder you");
+                    isDead = true;
+                }
                 else if(randomDec == 0)
                 { Console.WriteLine($"this {wordVarients2[rand.Next(0,5)]} the {currentEnemy.name} leading it to flee "); }
                 else if(randomDec == 1)
-                { Console.WriteLine($"this {wordVarients2[rand.Next(0,5)]} the {currentEnemy.name} making it attacked and murdered you."); }
+                { Console.WriteLine($"this {wordVarients2[rand.Next(0,5)]} the {currentEnemy.name} making it attacked and murdered you."); 
+                isDead = true;}
             } else
             {
                 if (_state == "enraged")
                 {
                     Console.WriteLine($"this {wordVarients3[rand.Next(0,3)]} the {currentEnemy.name} leading it to brutally murder you");
+                    isDead = true;
                 } else if (_state == "apathetic" && randomDec == 0)
                 {
                     Console.WriteLine($"this {wordVarients3[rand.Next(0,3)]} the {currentEnemy.name} so it lazily killed you");
-
+                    isDead = true;
                 } else if (_state == "apathetic" && randomDec == 1)
                 {
                     Console.WriteLine($"this {wordVarients3[rand.Next(0,3)]} the {currentEnemy.name}, it didn't notice and ignores you.");
                 } else
                 {
                     Console.WriteLine($"this {wordVarients3[rand.Next(0,3)]} the {currentEnemy.name} and it quickly murdered you");
+                    isDead = true;
                 }
             }
         }
@@ -130,17 +152,26 @@ public class enemyRoom : Room
             switch (_state)
             {
                 case "apathetic":
-                    Console.WriteLine($"you befriended the {currentEnemy.name}");
+                    Console.WriteLine($"you befriended the {currentEnemy.name}\n");
+                    gainArtifacts(ref artifacts);
+
                 break;
 
                 case "agitated":
-                    if(rand.Next(0,1) == 0)
-                    { Console.WriteLine($"you could not befriend the {currentEnemy.name} leading it to murder you");} else
-                    { Console.WriteLine($"you befriended the {currentEnemy.name}");}
+                    if(rand.Next(0,2) == 0)
+                    {
+                        Console.WriteLine($"you could not befriend the {currentEnemy.name} leading it to murder you");
+                        isDead = true;
+                    } else
+                    {
+                        Console.WriteLine($"you befriended the {currentEnemy.name}");
+                        gainArtifacts(ref artifacts);
+                    }
                     break;
 
                 case "enraged":
                     Console.WriteLine("you were not able to befriend the enemy and it murdered you");
+                    isDead = true;
                     break;
                 
                 default:
@@ -148,20 +179,31 @@ public class enemyRoom : Room
             }
         }else if (userInput == "flee")
         {
-            if(rand.Next(0,1) == 0)
-            { Console.WriteLine($"you {wordVarients4[rand.Next(0,4)]} the {currentEnemy.name}"); } else
-            { Console.WriteLine($"you were unable to {wordVarients4[rand.Next(0,4)]} the {currentEnemy.name}");}    
+            int fleeProbability = rand.Next(0,2);
+            if(fleeProbability == 0)
+            {
+                Console.WriteLine($"you {wordVarients4[rand.Next(0,4)]} the {currentEnemy.name}");
+            }
+            else if (fleeProbability == 1)
+            {
+                Console.WriteLine($"you were unable to {wordVarients4[rand.Next(0,4)]} the {currentEnemy.name}");
+            } 
+            else if (fleeProbability == 2)
+            {
+                Console.WriteLine($"you were unable to {wordVarients4[rand.Next(0,4)]} the {currentEnemy.name} and it murdered you.");
+                isDead = true;
+            }   
         } else
         {
             Console.BackgroundColor = ConsoleColor.Red; Console.Write("invalid input: try again");
             Console.ResetColor(); Console.Write("\n");
-            test();
+            test(username, ref artifacts);
         }
 
         if (isDead == true)
         {
             endSeq.endPreset("death");
-            endSeq.leaderBoard(50,"ash");
+            endSeq.leaderBoard(artifacts,username);
         }
 
         Console.Write("\n");

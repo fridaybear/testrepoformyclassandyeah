@@ -34,14 +34,14 @@ public class player
     public int ypos;
 
     private string name;
-    public int artifacts;
+    public int artifacts = 0;
 
 
     //constructor
     public player(string name,int artifacts,int ypos,int xpos)
     {
         this.name = name;
-        this.artifacts = 0;
+        this.artifacts = artifacts;
 
         this.ypos = ypos;
         this.xpos = xpos;
@@ -64,9 +64,6 @@ public class player
             Movement = Console.ReadLine();
             
         }
-
-        
-
         
         explored.Add((xpos, ypos));
         enemyRoom newRoom = new enemyRoom("scary room",false,0,0);
@@ -108,7 +105,7 @@ public class player
         }
 
     else{
-        newRoom.test();
+        newRoom.test(this.name,ref artifacts);
         Console.WriteLine($"x:{xpos} | y:{ypos}");
     }
 
